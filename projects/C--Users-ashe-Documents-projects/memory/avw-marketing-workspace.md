@@ -5,8 +5,20 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 0abeee43-d1f4-4532-8a17-0334ca8dfd59
-  modified: 2026-11-17T21:02:40.914Z
+  modified: 2026-11-30T20:09:50.574Z
 ---
+
+## 2026-11-30 account check
+- Local .local-db users: admin/jordan/sam (fake), Jennie (member), Danka (admin) — **no Lauren**. Live Neon DB NOT checked (pulling prod env was blocked); Ashe to check live Team page or allow access.
+- 2026-11-30: reset LOCAL passwords for danka@ and jennie@example.com (per Ashe; values not stored here), verified hash, sessions signed out. Backup of local DB before change in session scratchpad. LIVE passwords NOT changed — open to-do (Ashe via Team page → Set password, or grant prod DB access).
+
+## 2026-11-30 profile photos (Ashe asked)
+- Commit d9eb584 on `main`, LOCAL ONLY (not pushed; GitHub remote ashe-sule/avw-marketing-workspace exists — pushing may auto-deploy). Live is NOT updated.
+- You page → Upload/Change/Remove photo; shows in top bar, You, Team page, project avatar stacks. Owner/approver/comment/task avatars still use initials (name-only data).
+- Stored in DB table user_photos + users.photo_at (additive; migrate runs on Vercel build). /api/photo/[id] signed-in only.
+- Tested: typecheck, build, test:access 98/98, real upload + remove in browser, signed-out = 401. Local server left running on :3100.
+- Spotted: Team page "Reset password" box is squashed to a sliver (likely why Ashe couldn't find it) — offered fix, not done.
+- NEXT: Ashe OK to push/deploy; optional photos everywhere; fix squashed password box.
 
 ## WHERE WE STOPPED (2026-11-17, end of day — Ashe: "save all, continue tomorrow")
 - Folder `C:\Users\ashe\Documents\projects\avw-marketing-workspace`. Read **STATUS.md** there first (handoff + open decisions).
