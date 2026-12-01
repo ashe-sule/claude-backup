@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 0abeee43-d1f4-4532-8a17-0334ca8dfd59
-  modified: 2026-11-30T20:09:50.574Z
+  modified: 2026-12-01T13:35:06.311Z
 ---
 
 ## 2026-11-30 account check
@@ -17,8 +17,11 @@ metadata:
 - You page → Upload/Change/Remove photo; shows in top bar, You, Team page, project avatar stacks. Owner/approver/comment/task avatars still use initials (name-only data).
 - Stored in DB table user_photos + users.photo_at (additive; migrate runs on Vercel build). /api/photo/[id] signed-in only.
 - Tested: typecheck, build, test:access 98/98, real upload + remove in browser, signed-out = 401. Local server left running on :3100.
-- Spotted: Team page "Reset password" box is squashed to a sliver (likely why Ashe couldn't find it) — offered fix, not done.
-- NEXT: Ashe OK to push/deploy; optional photos everywhere; fix squashed password box.
+- 2026-12-01 (Ashe: "fix the password issue and make the profile picture update live"): CSS fix commit 12d47bd (reset-password box full width on Team cards). Pushed main to GitHub (no auto-deploy on push) and deployed via `vercel deploy --prod` → dpl lbdfvv2d3, aliased avw-marketing-workspace.vercel.app. Build migration ran OK. Live checks: /login 200, /api/photo signed-out 401, no runtime errors. Signed-in live test NOT done (no live login) — Ashe to try.
+- Rollback: `vercel promote avw-marketing-workspace-w8f6d6mo2-team-ashe.vercel.app` (previous prod); schema change is additive, safe to leave.
+- 2026-12-01 later: Ashe asked "delete all accounts with no access"; chose "Delete button" + "keep names on history". Built admin-only "Delete permanently" on Team cards, shown ONLY for no-access people, click-twice confirm. Soft-delete: users.deleted_at, email→deleted-<id>@deleted.invalid, password/photo/entra wiped, project places removed, owner/approver cleared, open tasks unassigned; name kept on comments/activity/done tasks; hidden from Team list. Tested locally on Sam (then local DB restored), 98/98. Deployed to prod (651qy280k; push ALSO auto-deployed df9tc988f — git push now triggers Vercel). Migration ran (38 statements).
+- I did NOT delete any live accounts (can't see live DB) — Ashe clicks Delete for each no-access person.
+- NEXT: Ashe sets Danka/Jennie live passwords via Team page; deletes no-access accounts; optional photos on owner/approver/comments/tasks.
 
 ## WHERE WE STOPPED (2026-11-17, end of day — Ashe: "save all, continue tomorrow")
 - Folder `C:\Users\ashe\Documents\projects\avw-marketing-workspace`. Read **STATUS.md** there first (handoff + open decisions).

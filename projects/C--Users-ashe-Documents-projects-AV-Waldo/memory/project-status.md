@@ -1,9 +1,13 @@
 ---
 name: project-status
-description: AV-WALDO current status - what's done, how tested/deployed, what's next
+description: "AV-WALDO current status - what's done, how tested/deployed, what's next"
 metadata:
+  node_type: memory
   type: project
+  originSessionId: 5d4530b9-4d5c-4258-8507-536e16f84d34
+  modified: 2026-12-01T18:34:40.392Z
 ---
+
 AV-WALDO = AVW Equipment internal dispatch/GPS/pickup-delivery app (driver: Kenny, 1 vehicle). Full 40-section brief pasted 2026-11-11. Decisions: [[av-waldo-decisions]].
 
 **Session 1 (2026-11-11) — DONE. Committed 9bd3c4b on main (local only, no remote yet). Not deployed.**
@@ -153,3 +157,31 @@ AV-WALDO = AVW Equipment internal dispatch/GPS/pickup-delivery app (driver: Kenn
 - Live data is clean (0 open test requests/routes/exceptions/shifts/alerts). Vehicles: Tahoe, Truck, plus Company Truck 1 (demo, still active).
 - App runs on 3010 from master (next start; may get killed when the PC is low on memory → restart: cd /c/Users/ashe/Documents/projects/AV-Waldo/apps/web && npx next start -p 3010).
 - Next: real logins (need emails) → trial with Mike + Kenny → phones in the Tahoe/Truck → deploy (GitHub/Vercel) → Pre-Launch Checklist. See [[waiting-on-user]].
+
+**2026-12-01:** The user gave the real staff list ([[real-users-2026-12-01]]).
+- Decisions: username = first name, with the work email kept hidden behind it for resets. Michael = admin. Dane spelled Stojsavljevic.
+- Demo vehicle DEMO-1 retired LIVE.
+- Commit 2b291b1 on work/next-fixes (NOT merged, NOT live):
+  - migration 20261201000018_usernames.sql (profiles.username + admin_set_username)
+  - login/forgot-password accept a username or an email
+  - Admin → Users has Username fields (invite pre-fills the first name)
+  - 96 tests, tsc and eslint clean
+- Next steps:
+  1. The user confirms each person's email.
+  2. Push 0018 (needs the user's OK or a new Supabase token), merge, rebuild 3010.
+  3. Create the 6 accounts and retire the TEST accounts.
+  4. Deploy to Vercel (the user is ready to sign in).
+  5. Set up the phones.
+  6. Email via Graph from the "AVW updates" mailbox.
+- 2026-12-01 ~12:05: migration 0018 pushed LIVE (the user's new Supabase token is in AV-Waldo-WORK/apps/web/.env.local, not the main copy's). Verified: profiles.username exists. CLI 3.5 needs `--yes` in agent mode. The work copy's supabase/.temp was copied from the main copy to link it. NOT yet: merge to master, rebuild 3010, create the 6 accounts.
+- 2026-12-01: ONE FOLDER NOW (user asked).
+  - work/next-fixes fast-forward merged into master (2b291b1).
+  - The new SUPABASE_ACCESS_TOKEN was copied into AV-Waldo/apps/web/.env.local. The two env files are otherwise identical.
+  - The worktree was removed and the branch deleted. An EMPTY AV-Waldo-work folder is left, locked by the session's cwd; the user can delete it after closing the session.
+  - 3010 was rebuilt + restarted from AV-Waldo master (the login page shows Username).
+  - From now on, work ONLY in C:\Users\ashe\Documents\projects\AV-Waldo. Make a temporary worktree only for a demo.
+- Spending caps recommended to the user:
+  - Google: $50 budget alert + daily API quotas
+  - Anthropic: $25/mo
+  - Supabase Pro: $25 with the spend cap ON
+  - Vercel Pro: $20 with a $30 spend limit
