@@ -185,3 +185,7 @@ AV-WALDO = AVW Equipment internal dispatch/GPS/pickup-delivery app (driver: Kenn
   - Anthropic: $25/mo
   - Supabase Pro: $25 with the spend cap ON
   - Vercel Pro: $20 with a $30 spend limit
+
+**2026-12-02:** Staff PIN sign-in built + LIVE (commit 0fdcd3d on master; migration 0019 login lockout pushed). 6 real accounts created (usernames michael/milutin/dane/david/kenny/christian; ashe for Ashe); TEST accounts deactivated. App rebuilt + running on :3010 (bg task). Tested: 70 DB tests, tsc, eslint, build, /login shows 'PIN or password'. NOT yet tested: a real PIN sign-in (Ashe to try). Next: Vercel deploy (copy PIN_PEPPER + all env), phones, email (Entra app for AVW updates), caps, Pre-Launch Checklist. See [[real-users-2026-12-01]].
+
+**2026-12-02 DEPLOYED:** https://av-waldo.vercel.app (Vercel team 'Team Ashe' Pro, project av-waldo, root apps/web, Node 24). GitHub private repo ashe-sule/av-waldo (branch master), git push auto-deploys. 7 env vars in Vercel Production (4 as Secret incl. PIN_PEPPER). .vercelignore blocks env files. Supabase auth site_url -> prod; allow list keeps localhost:3010. Verified: /login 200 shows PIN page, / -> /login, no Vercel login wall. Git history scanned: 0 secrets. Root .env.local = Vercel OIDC token (gitignored). Next: Ashe tests a PIN login on prod; phones; email; caps; Pre-Launch Checklist.

@@ -1,0 +1,3 @@
+- [Project status](project-status.md) — what's built, the Gabi email, open to-dos, not yet deployed
+- [Gabi dropship list](gabi-dropship-list.md) — 24 item types Gabi believes are dropshipped (not part numbers)
+- [Gabi meeting feedback](gabi-meeting-feedback.md) — her change requests: Mike/Milos boards, PIN checkboxes, history, emails, calendar

@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 5d4530b9-4d5c-4258-8507-536e16f84d34
-  modified: 2026-12-01T17:38:26.792Z
+  modified: 2026-12-02T14:08:26.588Z
 ---
 
 Ashe gave the real users on 2026-12-01. Logins should be the **first name** (username, not email):
@@ -19,4 +19,8 @@ Done 2026-12-01: demo vehicle "Company Truck 1" (DEMO-1) retired on LIVE (is_act
 Ashe now has the 2 vehicle phones, is ready to sign in to GitHub/Vercel, and will get a new Supabase access token.
 Email: Ashe has an "AVW updates" mailbox. No key for it was found in the other projects. visitors-tracking-system has Graph app "AVW Visitor", but Exchange RBAC limits it to visitor@ only. Either widen that scope or create a new Entra app for updates@ (recommended).
 Gotcha: Supabase REST with the secret key rejects PowerShell's default User-Agent ("Forbidden use of secret API key in browser"). Fix: pass -UserAgent "av-waldo-admin" and send only the apikey header.
+DONE 2026-12-02: all 6 accounts LIVE with username + 4-digit PIN (Ashe chose "Safe PIN"). Ashe's username = ashe (keeps password). 3 TEST accounts deactivated. PIN list given to Ashe in C:\Users\ashe\Documents\AV-Waldo-PINs.txt (to hand out then delete).
+- How PINs work: server turns PIN into a long password with HMAC(PIN_PEPPER, email:pin) (apps/web/src/lib/pin.ts); 5 wrong tries = 15-min lock (migration 0019). Admin resets a PIN on Users page ("Sign-in PIN" column).
+- PIN_PEPPER is in apps/web/.env.local only. MUST copy the SAME value to Vercel env, or every PIN stops working.
+- Gotcha: GoTrue admin createUser ignores app_metadata in the profile trigger (came in as employee/inactive); fixed by PATCHing profiles role+is_active afterwards.
 Related: [[waiting-on-user]], [[project-status]]

@@ -16,4 +16,5 @@
 - [AVW Thanksgiving banner](avw-thanksgiving-banner.md) — LIVE Nov 25–27 2026 on Hub (raffle drum), Visitors kiosk (leaves), Invoice Gen, PNR, Marketing WS, Electrical Schedule (banner); kiosk needs one reload
 - [Production Board (Gabi)](production-board-gabi.md) — AVW digital board to replace Trello + paper; Steps 1–4 built locally (not deployed); 2026-12-01 refreshed MP4 + email draft (commit 7b8d4eb) ready for Ashe to send; next = Gabi's answers, then Vercel/Neon deploy
 - [Portfolio audit 2026-11-27](portfolio-audit-2026-11-27.md) — read-only audit, 47 findings; P0 = F-001..F-008; awaiting approvals, nothing changed
+- [AVW logo rollout](avw-logo-rollout.md) — 2026-12-02: Santa-hat logo LIVE on 11 apps incl. avwforms Hub (auto-off Dec 27) + Next 16.4.6 security fix; left out: SO Label Printer, Prod Board; electric-schedule-tool push 403; local quoting-tool folder has unrelated history to GitHub
 - [AVW Quoting Tool](avw-quoting-tool.md) — QuickBooks Approve & Send on branch `quickbook`: works in ICA (Est #36516), local commits only, never merge w/o Ashe OK; NEXT list inside (2026-11-18); PPT parts export done 2026-11-23, service key still in .env.local
