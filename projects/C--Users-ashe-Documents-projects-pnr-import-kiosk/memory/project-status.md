@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 3930e332-a4c8-4d2f-8ed7-a3cdeefae796
-  modified: 2026-11-20T19:14:59.080Z
+  modified: 2026-12-03T22:28:55.150Z
 ---
 
 As of 2026-11-10 (end of session), everything is committed and pushed; working tree clean; last commit 5592149 (brief update).
@@ -57,5 +57,7 @@ Next: Ashe clicks Download on live Export to confirm; dependent-property rules f
 - Parent/child companies Excel: C:\Users\ashe\Documents\HubSpot Parent-Child Companies 2026-11-20.xlsx
 - HubSpot audit Part 1, in Excel (16 tabs) + .md: C:\Users\ashe\Documents\AVW HubSpot Audit - Part 1 - 2026-11-20.xlsx. Details in [[hubspot-audit]].
 NO prod changes made. NEXT: Ashe picks which of the first 5 audit changes to start (tab 2, "Your decision" column). Ashe was offered a Word version for management; no answer yet. The 2026-11-19 category search recheck is still open.
+
+2026-12-03: RGA/MIR customer emails project DONE + PUBLISHED (17 prod marketing emails now show RGA/MIR # + part in subject and details in body). Kiosk code unchanged. Details in [[rga-reminder-emails]]. Open: tell Angelina; decide on old 2022–2023 RGA emails.
 
 2026-11-17 (new session): Ashe asked if any PROD automations use RGA Pipeline (tickets, id 668428939) stage "Accepted By AVW" (id 980913723). Found pipeline + stage read-only via .env.prod-readonly, but that key LACKS `automation` scope → /automation/v4/flows = 403. Answer still open: need automation read scope on the prod-readonly app, or a view-only Chrome look at HubSpot Workflows (filter by ticket pipeline stage).

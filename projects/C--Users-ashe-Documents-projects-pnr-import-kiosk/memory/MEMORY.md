@@ -3,4 +3,5 @@
 - [Prod access key](prod-access-key.md) — prod key is in .env.prod-readonly (can write!); check before saying "no access"
 - [JB/QB export](jb-qb-export-email.md) — kiosk download button live; email dropped 2026-11-10
 - [Kiosk users + history](kiosk-users-history.md) — per-user codes, Neon history, weather greeting (2026-11-10)
+- [RGA reminder emails](rga-reminder-emails.md) — customer confused by RGA 28-day email; 17 RGA/MIR emails now show RGA/MIR # + part — PUBLISHED 2026-12-03
 - [HubSpot company hierarchy](hubspot-company-hierarchy.md) — sandbox parent/child demo, Company Family field + view; next: workflow, then prod (2026-11-17)

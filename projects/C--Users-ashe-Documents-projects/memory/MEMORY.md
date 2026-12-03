@@ -1,4 +1,5 @@
 - [GitHub buildup plan](github-buildup.md) — ALL repos PRIVATE (2026-10-16); showcase on ashesule.com only; hub at projects/github-buildup
+- [No sharing without approval](no-sharing-without-approval.md) — NEVER send any data (even IPs) to any site/app/API/person without Ashe's explicit OK first
 - [Git identity leak](git-identity-leak.md) — NEVER let git guess/expose the AVW email; useConfigOnly is on; noreply for public repos
 - [No made-up business rules](no-made-up-business-rules.md) — never invent steps/names/rules; placeholders must be flagged + approved by Ashe or the user
 - [Product ideas method](product-ideas-method.md) — brainstorm with a 'what do businesses pay for monthly' sweep, not just named domains
@@ -16,5 +17,6 @@
 - [AVW Thanksgiving banner](avw-thanksgiving-banner.md) — LIVE Nov 25–27 2026 on Hub (raffle drum), Visitors kiosk (leaves), Invoice Gen, PNR, Marketing WS, Electrical Schedule (banner); kiosk needs one reload
 - [Production Board (Gabi)](production-board-gabi.md) — AVW digital board to replace Trello + paper; Steps 1–4 built locally (not deployed); 2026-12-01 refreshed MP4 + email draft (commit 7b8d4eb) ready for Ashe to send; next = Gabi's answers, then Vercel/Neon deploy
 - [Portfolio audit 2026-11-27](portfolio-audit-2026-11-27.md) — read-only audit, 47 findings; P0 = F-001..F-008; awaiting approvals, nothing changed
-- [AVW logo rollout](avw-logo-rollout.md) — 2026-12-02: Santa-hat logo LIVE on 11 apps incl. avwforms Hub (auto-off Dec 27) + Next 16.4.6 security fix; left out: SO Label Printer, Prod Board; electric-schedule-tool push 403; local quoting-tool folder has unrelated history to GitHub
+- [AVW logo rollout](avw-logo-rollout.md) — 2026-12-02: Santa-hat logo LIVE on 11 apps incl. avwforms Hub (auto-off Dec 27) + Next 16.4.6 security fix; left out: SO Label Printer, Prod Board; electrical schedule = only equipmentx folder kept (others recycled 12-03), never ilashe; local quoting-tool folder has unrelated history to GitHub
+- [AVW email deliverability](avw-email-deliverability.md) — Marty+Scott BEC contained; 16 fixes done 2026-12-03; tenant review clean; P1–P4 plan in report/AVW-Security-Summary-2026-12-03.html (local only); next = Ashe's answers
 - [AVW Quoting Tool](avw-quoting-tool.md) — QuickBooks Approve & Send on branch `quickbook`: works in ICA (Est #36516), local commits only, never merge w/o Ashe OK; NEXT list inside (2026-11-18); PPT parts export done 2026-11-23, service key still in .env.local
