@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: a3e2afcd-3079-4507-a047-3137d7945d77
-  modified: 2026-11-20T15:18:16.337Z
+  modified: 2026-12-04T21:17:09.919Z
 ---
 
 **Status at 2026-11-09 (end of session)**
@@ -79,6 +79,59 @@ metadata:
   - Tested: Novi rebuild at 575 V matches the PDF amps for every size, the export shows no C.B., and the frontend builds.
   - The full Novi totals can't be compared without the real EQ-1-1160 quote PDF.
   - Drafted an email to Heri asking for the full 575 V + 400 V motor amps charts, so Ashe can send it.
+
+**2026-12-04: export columns trimmed (local only, NOT committed/pushed yet)**
+- Ashe asked to remove AIR, GAS and HOT water from the Excel export. Done in processor.py.
+  - Export is now 13 columns: ... AMPS | COLD | RECLAIM | GAL/MIN.
+  - The subtitle now reads "Electrical · Water". Column M is widened for SITE VOLTAGE.
+  - Tests updated in tests/test_engine_regression.py and tests/test_api.py.
+  - Export checks pass, and the render was checked in Excel → PDF.
+- The app UI still shows Air, Hot and Gas. Ashe asked for the export only.
+- Open: Ashe asked to use the water calc sheet ([[water-calculations-sheet]]) to fill RECLAIM + GAL/MIN.
+  - The Master RECLAIM column is EMPTY for every item.
+  - Master GAL/MIN is mostly the rated GPM per item. A few items are calculated, e.g. P-2SL = 0.4833 = 15 ft / 1 ft/s × 116 vph.
+  - NOTE D in the export says 1.0 ft/s, 114 vph, 15 ft. The water sheet's defaults are 100 ft tunnel, 0.67 ft/s, 100 vph, 17 ft.
+  - Questions put to Ashe: rated vs average GPM, which items use reclaim, and where the tunnel inputs come from.
+- ASHE'S DECISIONS (2026-12-04):
+  - Export water columns become COLD | RO | RECLAIM | GAL/MIN. RO is a new column, after COLD and before RECLAIM.
+  - Each row's GAL/MIN = AVERAGE use, using the water sheet maths.
+  - Tunnel length comes from the quote's conveyor line (BCN3-1020-115 "115 Feet", BCN3-CONVEYOR "82 Feet", CN1-LOG "Conveyor 60'" + CN1C 10' sections; Ashe also mentioned "BCNC07"). Use the water sheet standards: speed = L/150, car length 17 ft, cars/hr = L.
+  - Water type uses Claude's default list, editable per row:
+    - RECLAIM = brushes, wraps, mitters, side washers, rockers, tire washer, undercarriage, HP arches, blasters, prep guns
+    - RO = spot-free rinse
+    - COLD = everything else
+  - GPM: the water sheet's GPM wins for its 36 items. Fall back to the Master List for anything else.
+  - Ship the AIR/GAS/HOT removal TOGETHER with the water maths, as one push.
+- SHIPPED 2026-12-04:
+  - Commit e34701d was pushed to equipmentx main and auto-deployed. Deployment 4u2zykjvk is Ready in Production.
+  - Live checks passed:
+    - /api/health returns 200
+    - /api/site-voltages returns 200, which means the opentelemetry pin works
+    - the live bundle has the Water column and the Tunnel chip
+  - Live end-to-end test PASSED 2026-12-04 (Ashe said "test it and verify it works"):
+    - EQ-1-1143 uploaded to prod: tunnel 115 ft detected from BCN3-1020-115.
+    - Export: 14 columns (COLD/RO/RECLAIM/GAL/MIN); no HOT, GAS, BTUH or C.B.
+    - Totals COLD 20.56, RO 0, RECLAIM 51.72, GAL/MIN 72.28, the same as the local run.
+    - PATCH tunnel 60 ft returns 200 ("entered by engineer"), and NOTE D updates. 5 ft returns 400, which is correct. Totals stay the same, as expected, because the tunnel length cancels out.
+    - The test project was deleted (204, then 404 on GET); no ZZ TEST projects are left.
+  - Note: line 13 above ("no Git integration") is stale. A push to main now auto-deploys.
+  - Open question: remove NOTE A (air line) and NOTE B (hot water) from the export? Asked Ashe, no answer yet.
+- What was built (details):
+  - New backend/avw_schedule/water.py holds the 36 sheet machines plus the rules for supply equipment, parts and combos. It also has tunnel_length_from_quote, water_basis and average_gpm.
+  - New schedule column "Water Type". The app shows it as a dropdown.
+  - New meta fields:
+    - tunnel_length_ft and tunnel_source
+    - water_rules=1, which gates sheet GPM to NEW projects, so old projects keep their Master GPM
+  - The tunnel length is editable in Project details, and a 💧 chip shows it.
+  - Export columns: ...AMPS | COLD | RO | RECLAIM | GAL/MIN (14 cols). NOTE D now shows the real tunnel, speed and cars per hour.
+  - Combo rule: a combo's pieces don't add more water. A machine's panel/frame/kit/top bar isn't a machine.
+  - Tests:
+    - tests/test_water.py: 4 pass
+    - export checks pass
+    - test_api passes; its only leftover is a Windows sqlite teardown lock, which already existed
+    - the frontend builds
+  - E2E on EQ-1-1143 (115 ft): COLD 20.56, RO 0, RECLAIM 51.72, TOTAL 72.28 GPM. Tunnel detection on the 9 sample quotes: 1142/1143=115, 1145=82, 1146=70, 1200=112, 1202=86 (60 + 2.6×10). 1134/1140/1144 have no conveyor line.
+  - FOUND: opentelemetry-api 1.46 breaks FastAPI telemetry (every request gives TypeError get_logger). Pinned `opentelemetry-api<1.46` in backend/requirements.txt. A fresh deploy without the pin could break production.
 
 **End of session 2026-11-20: state to resume from**
 - LIVE: deployment oysxq2zm3, built from equipmentx main @ f58d790.

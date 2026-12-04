@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 7392fc6c-39ef-4325-b7f8-5cddf3231124
-  modified: 2026-12-02T21:09:06.213Z
+  modified: 2026-12-04T22:08:03.149Z
 ---
 
 Next.js production board replacing Trello for Gabi (production scheduler). Reads JobBOSS through an on-prem `connector/`; planned hosting on Vercel.
@@ -45,6 +45,28 @@ Next.js production board replacing Trello for Gabi (production scheduler). Reads
 - COMMITTED 2026-12-02 as 34248cc: all of the above (quick wins, hidden boards, no sorting, comments, IMAGES drawings, dropship rules). Not pushed and not deployed. Nothing is uncommitted.
 - Local DB migrated twice (dev server on :3001 restarted by me, now background task).
 - NEXT (approved for planning): one "Approve" button replaces the Production/Fulfillment/Purchasing sorting, and approved orders flow to Mike's shipping queue (Order palletized → Ready to ship).
+
+- 2026-12-04 DECIDED (Ashe): only Gabi (scheduler) + admin approve; Mike = supervisor, signs in with a CODE not a password; column name "Order palletized".
+- 2026-12-04 BUILT and COMMITTED as feef14a (not pushed, not deployed):
+  - Table order_ship_queue + users.login_kind ('password'|'code'). Local DB migrated.
+  - Inbox: ✅ Approve / Undo approve; tabs Waiting for approval (default) / Approved / All released. API PUT /api/orders/[so]/approve (scheduler/admin).
+  - /ship-queue page (ShipQueue.tsx): Approved → Order palletized → Ready to ship, drag or "Move to…". API PUT /api/orders/[so]/queue (admin/scheduler/supervisor). Cards drop when fully shipped or inactive.
+  - Order page badge + history ("Approved…", "Ship queue: moved to…"); Shipping page/CSV/email show the queue column as Status.
+  - Code login: 6-digit code (bcrypt), login page "Have a 6-digit code?" switch (numeric keypad), Users page "Signs in with" + "New code"; code accounts locked after 10 wrong codes/24h; can't change password on Account page.
+  - scripts/create-code-user.mjs; Mike created LOCALLY (code in mike-login.txt in the project folder, git-ignored via *-login.txt). Production DB will need Mike created again at deploy.
+  - Tests: 27 unit pass, tsc clean, next build clean, 15 API end-to-end checks pass, browser checked (approve, queue, drag). Temp account zz-test-sched switched off.
+- 2026-12-04 BUILT PIN checkboxes, COMMITTED as 0504b89 (not pushed, not deployed). NEXT options: deploy to Vercel + checklist, or emails (needs sending mailbox decision).
+  - /production page (ProductionList.tsx): approved orders, open Make lines; tabs To do / Done, not shipped; tick → pop-up: pick manager + 4-digit PIN; Undo also needs PIN.
+  - Tables line_done (no FK, survives syncs), pin_attempts; users.production_manager + pin_hash. API PUT /api/orders/[so]/lines/[lineId]/done (any signed-in user + valid PIN), POST /api/auth/pin (own PIN, managers only).
+  - Lockout: 5 wrong/15 min or 15/day per manager, 10/15 min per IP. Weak PINs (1111, 1234) refused.
+  - Users page: "Production manager" tick + Clear PIN. Account page: pick/change PIN.
+  - Order page "Production" column + history; Shipping page/CSV/email "Production done" = "x of y" (not "x/y": Excel turns it into a date).
+  - Milos + Dane created LOCALLY as viewer + production manager + code login (milos-login.txt, dane-login.txt, git-ignored). No PINs set (test PIN cleared). Viewer = can't comment or move queue cards; switch to Supervisor if wanted.
+  - Tests: 33 unit pass, tsc + build clean, 18 API checks pass, browser checked.
+- 2026-12-04 DECIDED (Ashe): Shipping page drag between weeks (incl. Overdue). App only, JobBOSS untouched; each move must appear in Gabi's end-of-meeting summary email (not built yet). Only Gabi + admin drag. App stays READ-ONLY to JobBOSS for now (Ashe asked; I advised writing back only via an official JobBOSS method after checking the version/ECI).
+- 2026-12-04 BUILT drag between weeks (NOT committed): table order_ship_plan (planned_date + jb_date; plan ignored once JobBOSS date changes), PUT /api/orders/[so]/ship-week, plannedDateFor() keeps weekday, never before today; Overdue = yesterday or reset. Card "↪ Moved · JobBOSS date X", late still vs JobBOSS. CSV "Moved to (app)" col, email note, order page + history ('ship-week' in activity_log for the summary). Gotcha fixed: dropEffect must be "move" on links. Chrome automation's drag doesn't fire dragover on target, so verified with real DragEvents in JS + 7 API checks + 36 unit tests. SO 21346 left moved to Dec 7 in LOCAL db for Ashe to try dragging back.
+- Local DB also holds old qa-* test accounts from earlier sessions (local only).
+- Connector was last run as a background task in the Dec 2 session: probably stopped, needs restarting in its own window.
 
 **Open to-dos:**
 - Build the approved items from Gabi's feedback.
