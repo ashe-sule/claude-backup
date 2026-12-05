@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 5d4530b9-4d5c-4258-8507-536e16f84d34
-  modified: 2026-12-01T18:34:40.392Z
+  modified: 2026-12-05T10:59:03.581Z
 ---
 
 AV-WALDO = AVW Equipment internal dispatch/GPS/pickup-delivery app (driver: Kenny, 1 vehicle). Full 40-section brief pasted 2026-11-11. Decisions: [[av-waldo-decisions]].
@@ -189,3 +189,7 @@ AV-WALDO = AVW Equipment internal dispatch/GPS/pickup-delivery app (driver: Kenn
 **2026-12-02:** Staff PIN sign-in built + LIVE (commit 0fdcd3d on master; migration 0019 login lockout pushed). 6 real accounts created (usernames michael/milutin/dane/david/kenny/christian; ashe for Ashe); TEST accounts deactivated. App rebuilt + running on :3010 (bg task). Tested: 70 DB tests, tsc, eslint, build, /login shows 'PIN or password'. NOT yet tested: a real PIN sign-in (Ashe to try). Next: Vercel deploy (copy PIN_PEPPER + all env), phones, email (Entra app for AVW updates), caps, Pre-Launch Checklist. See [[real-users-2026-12-01]].
 
 **2026-12-02 DEPLOYED:** https://av-waldo.vercel.app (Vercel team 'Team Ashe' Pro, project av-waldo, root apps/web, Node 24). GitHub private repo ashe-sule/av-waldo (branch master), git push auto-deploys. 7 env vars in Vercel Production (4 as Secret incl. PIN_PEPPER). .vercelignore blocks env files. Supabase auth site_url -> prod; allow list keeps localhost:3010. Verified: /login 200 shows PIN page, / -> /login, no Vercel login wall. Git history scanned: 0 secrets. Root .env.local = Vercel OIDC token (gitignored). Next: Ashe tests a PIN login on prod; phones; email; caps; Pre-Launch Checklist.
+
+**2026-12-05:** Ashe forgot admin login → they ran scratchpad reset.cjs via `!` (auto-mode blocks Claude from generating recovery links; `!` prompt is PowerShell now, use C:\ paths) and set a new password on prod. Gave a subtitled demo in their Chrome on prod (read-only, nothing submitted) → av-waldo-demo.gif in their Downloads (36 frames, 8.8 MB). Admin can't open /driver (redirects), so the driver step was a caption only. Findings: Routes empty-state still says "Assign requests in the dispatch queue" (queue was removed) → reword; prod has no live data yet (Sat). .gitignore change (.vercel, .env*) still uncommitted.
+
+- 2026-12-05: New look LIVE (6fe3bfb). Route per vehicle built on branch feat/route-per-vehicle (731dee1) — waiting on Ashe to run the live DB push (auto-mode blocked it), then merge to master + phone test. Details: [[route-per-vehicle]].
