@@ -1,3 +1,4 @@
+- [Next session: START HERE](next-session.md) — end of 12/06: phone photo test, then clean up demo
 - [Project status](project-status.md) — AV-WALDO: what's done, tested, next
 - [AV-WALDO decisions](av-waldo-decisions.md) — DB later, Google Maps w/ sim mode, web-first scope
 - [TODO auto-optimize](todo-auto-optimize.md) — approved build for 2026-11-12: auto stop ordering, approve card when driving, urgent=tie-breaker
@@ -8,5 +9,7 @@
 - [Demo feedback 11/19](demo-feedback-2026-11-19.md) — boss's 8 asks (partial pickup, future deliveries, lunch punch, speeding, Buddy Bear, Dane/Milutin view); BUILT c2d0044 + road speed limits 8dff313 — LIVE 2026-11-20; test data cleaned, 3 bugs fixed (0017)
 - [Real users 12/01](real-users-2026-12-01.md) — 6 real staff, first-name logins, demo truck retired, email mailbox "AVW updates"
 - [Driver Android app](driver-android-app.md) — 12/05: real installed Android app (Capacitor wrapper + background GPS), not browser
-- [Driver history](driver-history.md) — 12/05: My history tab + Ask for a fix (dispatch approves); LIVE 3e0756b
+- [Driver history](driver-history.md) — 12/05: My history tab; 12/06 drivers EDIT saved stops for 7 days, LIVE d223db0; demo DEMO-EDIT-001 to clean up
+- [Trips wiped 12/06](trips-wiped-2026-12-06.md) — all 20 test trips deleted, clean start; backup in Documents
 - [AV-WALDO 2.0 brief](av-waldo-2-brief.md) — strict approval rules + 4-phase tracking roadmap; proposal given 2026-11-17, awaiting approval
+- [Driver offline sync](driver-offline-sync.md) — 12/06: saves queue on the phone and sync when signal returns, LIVE; real-phone airplane test still open

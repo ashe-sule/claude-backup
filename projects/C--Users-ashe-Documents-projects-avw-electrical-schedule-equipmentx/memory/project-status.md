@@ -1,12 +1,22 @@
 ---
 name: project-status
-description: "Where the AVW electrical schedule work stands (last updated 2026-11-09); read first when Ashe asks \"where did we stop?\""
+description: "Where the AVW electrical schedule work stands (last updated 2026-12-06); read first when Ashe asks \"where did we stop?\""
 metadata:
   node_type: memory
   type: project
   originSessionId: a3e2afcd-3079-4507-a047-3137d7945d77
-  modified: 2026-12-04T21:17:09.919Z
+  modified: 2026-12-06T21:18:49.772Z
 ---
+
+**RESUME HERE: end of session 2026-12-06** (older sections below are history; where they differ, this one wins)
+- LIVE: equipmentx main @ 7dfd55d, deployment qs2scai3g. Checked read-only on the live site: pages load, export of an existing project works. All work is committed and pushed.
+- Shipped today: NOTE A removed, NOTE B cold water only (8b6a3e2); 7 bug fixes (7dfd55d). Details in the 2026-12-06 entries below.
+- Waiting on:
+  1. Heri: email drafted in chat for Ashe to send (not confirmed sent). Asks: do MM5 / MC2-EL / WA1-EL count water twice (machine + SOL valves 2 GPM each + RB1; one MM5 entry adds up to 8 GPM)? Full 575 V + 400 V motor amps charts and their source? 600 V = 575 V? Canada 1-ph stays 120 V? C.B. still needed? Overlaps the Nov 20 draft.
+     When answered: charts go in backend/data/motor_amps.csv; water answer goes in water.py. Get Ashe's OK first.
+  2. Ashe: re-upload quotes for projects made since Dec 4 that include PO2-EL, SCMM5, WC3CB2 (also -EL, OT2-), TW2TR1105-EL, RB1-0122 or TF1117.
+  3. Ashe: EQ-1-1160 Novi Clean quote PDF, to compare full totals with the drawing.
+- Later: sign-in, when Ashe is ready to roll out (must be done before rollout, with the Pre-Launch Checklist). Also stale tests (637→642 Master groups; test_engineer_rules.py + test_learning.py missing), backups restore test, CI.
 
 **Status at 2026-11-09 (end of session)**
 - Branch `vercel-and-engineer-fixes` is pushed and holds commit 476855b with the engineering answers ([[engineering-rule-sources]]). It is NOT merged to `main` (main is still "first commit").
@@ -115,7 +125,23 @@ metadata:
     - PATCH tunnel 60 ft returns 200 ("entered by engineer"), and NOTE D updates. 5 ft returns 400, which is correct. Totals stay the same, as expected, because the tunnel length cancels out.
     - The test project was deleted (204, then 404 on GET); no ZZ TEST projects are left.
   - Note: line 13 above ("no Git integration") is stale. A push to main now auto-deploys.
-  - Open question: remove NOTE A (air line) and NOTE B (hot water) from the export? Asked Ashe, no answer yet.
+  - 2026-12-06: Ashe's decision: remove NOTE A (air line) from the export, and keep NOTE B as cold water only ("Water Manifold; Cold Water supply line run w/Risers per # of Chemical Station Panels").
+    - SHIPPED: commit 8b6a3e2 pushed to equipmentx main; deployment h5xgdcauo is Ready in Production. No live export test done for this change.
+    - NOTE B/C/D/E keep their letters, to match the Master List sheet in the same file. That sheet still has its own NOTE A-E rows (not changed).
+    - Export checks pass. pytest: 4 pass; test_api fails because ../upload/EQ-1-1142.pdf is missing from this PC's projects folder.
+- 2026-12-06 BUG HUNT: Ashe said "go ahead", and bugs 1-7 below are FIXED and SHIPPED (Ashe approved the push): commit 7dfd55d on equipmentx main, deployment qs2scai3g Ready in Production. Rollback = previous deployment h5xgdcauo. ASHE'S DECISION 2026-12-06: sign-in waits until they are ready to roll out (don't push it before then, but it must be done before rollout). Email to Heri drafted in chat 2026-12-06 for Ashe to send (MM5 water double count?, 575 V + 400 V amps charts, amps source, 600 V = 575 V?, Canada 1-ph 120 V?, C.B. needed?); waiting for answers. #8 is still a question for Heri.
+  - Tested: new tests in test_water.py + test_api.py pass; test_api lifecycle passes with EQ-1-1142.pdf from OneDrive (its default path ../upload is missing); frontend builds; unsaved-edit warnings checked in Chrome on a local run.
+  - 9 sample quotes old → new GAL/MIN: 1140 72.98→75.81, 1142 40.4→43.23, 1144 25.88→26.59, 1145 97.11→99.94; the other 5 are the same. Rows, HP and amps unchanged on all 9.
+  - Projects made 2026-12-04 to the fix keep the old GPM in their saved rows: select rows → ↺ Requirements (also resets other typed requirement values), or upload the quote again.
+  - The bugs as found (reproduced locally unless marked (read)):
+  1. Water missing: water.py PART/SUPPLY patterns hide real machines, so GPM stays "-": PO2-EL (sheet 40 GPM), SCMM5, WC3CB2 family, TW2TR1105-EL, RB1-0122. TF1117 triple foamer gets 2, sheet says 6.
+  2. "Reset requirements" doesn't restore Gal Min (missing from attr_map in reset_row_requirements_from_master).
+  3. Export returns 500 when the customer name has some non-English characters (Content-Disposition header in main.py export).
+  4. (read) App.tsx: New Schedule + logo buttons drop unsaved edits with no warning; saving project details after another engineer saved also drops them (updateProjectMeta → adoptProject).
+  5. _master_cache is keyed by project id only, so another warm server can keep the old site voltage after a change (460 V/17 A instead of 575 V/15 A on reset; simulated).
+  6. App GAL/MIN footer adds pump stations (supply) and rated GPM; export doesn't.
+  7. Path traversal in main.py spa() (local/Docker runs that serve frontend/dist).
+  8. Ask engineers: MM5/MC2-EL etc. count parent + SOL (2 GPM each) + RB1 children; is that double counting?
 - What was built (details):
   - New backend/avw_schedule/water.py holds the 36 sheet machines plus the rules for supply equipment, parts and combos. It also has tunnel_length_from_quote, water_basis and average_gpm.
   - New schedule column "Water Type". The app shows it as a dropdown.
