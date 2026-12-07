@@ -1,1 +1,2 @@
+- [Layout feedback 2026-12-07](layout-feedback-2026-12-07.md) — pasted notes: multiples, placement, drag/drop, 2D/3D bug; not approved yet
 - [Project status](project-status.md) — QB push state on branch quickbook, demo checklist, open to-dos

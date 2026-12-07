@@ -1,0 +1,1 @@
+- [Project status](project-status.md) — where we stopped, what's tested/deployed, open to-dos
