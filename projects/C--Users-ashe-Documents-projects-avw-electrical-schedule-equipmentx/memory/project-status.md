@@ -1,14 +1,45 @@
 ---
 name: project-status
-description: "Where the AVW electrical schedule work stands (last updated 2026-12-06); read first when Ashe asks \"where did we stop?\""
+description: "Where the AVW electrical schedule work stands (last updated 2026-12-08); read first when Ashe asks \"where did we stop?\""
 metadata:
   node_type: memory
   type: project
   originSessionId: a3e2afcd-3079-4507-a047-3137d7945d77
-  modified: 2026-12-06T21:18:49.772Z
+  modified: 2026-12-08T22:42:30.798Z
 ---
 
-**RESUME HERE: end of session 2026-12-06** (older sections below are history; where they differ, this one wins)
+**RESUME HERE: end of session 2026-12-08**
+- LIVE: equipmentx main @ ac9dcd0, deployment gzw14b7ab. Everything is committed and pushed, working tree clean. No coding task is open.
+- Shipped today: 24 V/Canada voltage (1ef338a), water valves (f2b7681), rocker brush once (ac9dcd0). Details below.
+- Waiting on the engineer: missing 400 V + 575 V amps (HP lists below), their source, whether South Morang amps are the 400 V standard, any concern on Canada 1-ph. When answered: backend/data/motor_amps.csv, after Ashe's OK.
+- Waiting on Ashe: EQ-1-1160 Novi Clean quote PDF; re-upload quotes for active projects with a wrap, mitter or rocker brush, plus the Dec 4-6 list below (a re-upload makes a new project, so hand edits must be redone).
+- Later: sign-in + Pre-Launch Checklist before rollout, stale/missing tests, backup restore test, CI.
+
+**2026-12-08 details: engineer's email reply received** (unsigned paste, presumably Heri)
+- Answers: 600 V sites = use 575 V (app already does this). Canada 1-ph is NOT always 120 V, it depends on the device (few Canadian jobs, no firm rule). For 400 V they sent the EQ-1-1145 South Morang Rev 001 package (Downloads PDF, schedule on pp 14-16). They ask: is GPM help still needed, and which HP motors need amps calculated?
+- 400 V amps in that package: 1.5 HP=2, 7.5=9, 15=19, 20=25 (3-ph); 0.5 HP=1 (listed as 1-ph 400 V). App formula gives 2/10/20/27.
+- CONFLICT: on 2026-11-09 Heri said this same job was special and its amps aren't the standard, so they were removed. Do not re-add until the engineer confirms they are standard.
+- Master 3-ph HP sizes: 1, 1.5, 2, 3, 5, 7.5, 10, 15, 20, 25, 30, 40, 50, 60. Still needed: 400 V = 1, 2, 3, 5, 10, 25, 30, 40, 50, 60 (plus confirm the 4 above); 575 V = 1, 2, 3, 5, 20, 25, 30, 40, 60.
+- DECISION 2026-12-08 (Ashe): C.B. stays removed, concluded. Don't raise or ask about it again (overrides older C.B. questions below).
+- VOLTAGE FIX SHIPPED 2026-12-08 (Ashe approved): commit 1ef338a on equipmentx main, deployment guhajfnmu Ready in Production, health 200. Rollback = previous deployment qs2scai3g.
+  - site_voltage.py: devices at 50 V or less keep their voltage on every site; in Canada (575/120) all 1-ph rows keep their own voltage. New tests/test_site_voltage.py; README updated.
+  - Only 4 Master rows change: 133 (BR1-12 RP), 164 (CN1-3524 RP), 794 (WA1P-24V SOL) stay 24 V; 1374 (M-0.5) stays 220 V 4 A in Canada.
+  - Tested: all 19 tests pass (scratch copy with EQ-1-1142.pdf in ../upload). 9 sample quotes at their detected voltage: no change. No browser or live test yet.
+  - Saved projects aren't changed by the fix; on non-460 V sites, ↺ Requirements on the affected rows picks it up (it also resets other typed values).
+  - Limit: custom/catalog rows (not in the Master) switched from 400/230 to Canada stay at 230 V, same as switching to USA already does.
+- Water clue: in the South Morang schedule WA1-EL=2, MC2-EL=1, RB1-EL=1 GPM and SOL valves have no GPM. Suggests valves shouldn't add water; MM5 isn't in it. Still ask.
+- Reply SENT by Ashe 2026-12-08. Waiting on: missing 400 V + 575 V amps, whether South Morang amps are standard, amps source (nameplate vs table), Canada 1-ph approach OK?
+- ROCKER ANSWER (engineer via Ashe, 2026-12-08): "it's the same brush". So count it once. SHIPPED 2026-12-08 (Ashe approved): commit ac9dcd0 on equipmentx main, deployment gzw14b7ab Ready in Production. Live test passed on 1134, 1144, 1145 (test projects deleted). Rollback = previous deployment nujbrpyre. drop_built_in_rockers in processor.py + tests/test_rocker_brush.py + README; all 26 tests pass. 9 samples: 1134 HP 85.5→82.5, amps 135.28→131.28, GPM 23.73→23.02; 1144 GPM 22.31→21.60; other 7 same. Only Master List rocker sets replace a built-in (catalog rows can be one side/arm with no motors, so they never do). Leftover built-ins give a Review item "Rocker Brush Check". Was: rocker brush listed twice when the quote has its own rocker line AND the Master assembly includes one. EQ-1-1134: RB1-EL inside WC3-EL + quoted RB1-EL-0122; EQ-1-1144: RB1 inside MM5 + quoted RB1-0122. 1 rated GPM each. Motors checked: EQ-1-1134 also doubles 2x M-1.5 (3 HP, 4 A at 400 V); EQ-1-1144 has no motors under either. The other 7 samples have no double.
+  - Rule: in generate_schedule, for each quoted rocker set (RB1-EL-0122, RB1-0122...) drop one built-in rocker + its motors from a machine on the same quote; keep the quoted one (it has the retract kit, panel, SOL). No rocker line on the quote = keep the built-in. 14 Master assemblies have a built-in rocker (e.g. MM5, MC2-EL, WA1-EL, WC3, WC3-EL, DM2, W1MM5, WC3CB0405, WA2, WC2). Expected avg GPM: 1134 23.73→23.02, 1144 22.31→21.60.
+- WATER ANSWER received 2026-12-08 (engineer, email Q5 on MM5 / MC2-EL / WA1-EL): "Count for the machine only. The rocker brushes are similar to the wraps."
+  - Reading CONFIRMED by the engineer 2026-12-08 ("that is good", relayed by Ashe): valves under a machine add no water; a rocker brush is its own machine like a wrap, so it keeps its own 1 GPM. South Morang's schedule shows it that way (WA1-EL 2, MC2-EL 1, RB1-EL 1, SOL none).
+  - SHIPPED 2026-12-08 (Ashe approved): commit f2b7681 on equipmentx main, deployment nujbrpyre Ready in Production. Live test passed (1134 = 23.73, 1144 = 22.31 avg GPM; test projects deleted). Rollback = previous deployment guhajfnmu. In water.py apply_sheet_gpm + new test in tests/test_water.py; all 20 tests pass. Verified on the 9 samples: 1134 27.27→23.73, 1144 26.56→22.31, other 7 same; rows, HP, volts, amps same. Rated totals now: MM5/MC2-EL/MM5-EL 2; WC3, WC3-EL, WC3CB0405, W1MM5, DM2 3 (all incl. rocker 1). Saved projects keep old GPM until ↺ Requirements or re-upload. What it does, by Master rows of SOL valves with GPM (36 total):
+    - Blank 5: MM5 (280, 282, 284), MC2-EL (601), MM5-EL (607). EQ-1-1144 goes 26.56 → 22.31 avg GPM; the other 8 samples don't change from this part.
+    - Same rule for 19 valves in older combos + DM2, whose own row has no GPM (DM2 184-188, W1MM5 446-453, WC3 524-528, WC3CB0405 542-563, WC3-EL 661-665): blank valves, put the water sheet GPM on the machine (WC3-EL = 2, + rocker 1). EQ-1-1134 27.27 → 23.73.
+    - KEEP 12 where the valve is the machine's only water: 64, 67, 69, 72, 171, 177, 379, 417, 419, 421, 489, 492.
+    - WA1-EL: no change (its valves already have no GPM).
+
+**End of session 2026-12-06** (older sections below are history; where they differ, the newest wins)
 - LIVE: equipmentx main @ 7dfd55d, deployment qs2scai3g. Checked read-only on the live site: pages load, export of an existing project works. All work is committed and pushed.
 - Shipped today: NOTE A removed, NOTE B cold water only (8b6a3e2); 7 bug fixes (7dfd55d). Details in the 2026-12-06 entries below.
 - Waiting on:

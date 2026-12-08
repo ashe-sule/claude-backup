@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 7392fc6c-39ef-4325-b7f8-5cddf3231124
-  modified: 2026-12-04T22:08:03.149Z
+  modified: 2026-12-08T22:41:43.442Z
 ---
 
 Next.js production board replacing Trello for Gabi (production scheduler). Reads JobBOSS through an on-prem `connector/`; planned hosting on Vercel.
@@ -66,7 +66,24 @@ Next.js production board replacing Trello for Gabi (production scheduler). Reads
 - 2026-12-04 DECIDED (Ashe): Shipping page drag between weeks (incl. Overdue). App only, JobBOSS untouched; each move must appear in Gabi's end-of-meeting summary email (not built yet). Only Gabi + admin drag. App stays READ-ONLY to JobBOSS for now (Ashe asked; I advised writing back only via an official JobBOSS method after checking the version/ECI).
 - 2026-12-04 BUILT drag between weeks (NOT committed): table order_ship_plan (planned_date + jb_date; plan ignored once JobBOSS date changes), PUT /api/orders/[so]/ship-week, plannedDateFor() keeps weekday, never before today; Overdue = yesterday or reset. Card "↪ Moved · JobBOSS date X", late still vs JobBOSS. CSV "Moved to (app)" col, email note, order page + history ('ship-week' in activity_log for the summary). Gotcha fixed: dropEffect must be "move" on links. Chrome automation's drag doesn't fire dragover on target, so verified with real DragEvents in JS + 7 API checks + 36 unit tests. SO 21346 left moved to Dec 7 in LOCAL db for Ashe to try dragging back.
 - Local DB also holds old qa-* test accounts from earlier sessions (local only).
-- Connector was last run as a background task in the Dec 2 session: probably stopped, needs restarting in its own window.
+- 2026-12-08: connector restarted in its own PowerShell window (Ashe asked), syncing every 5 min; first sync OK (207 orders, 51 late, 57 shipped-not-closed). It had been down since Dec 3–4.
+  - PORT GOTCHA: 3000 = qb-sync and 3001 = avw-quoting-tool on this PC, so the board ran on 3002 (`npm run dev -- -p 3002`, background task of the Dec 8 session). connector/.env.local still says BOARD_URL=http://localhost:3001; it was overridden for that window only with `$env:BOARD_URL='http://localhost:3002'`. Check the ports before starting the connector, or the orders go to the wrong app.
+- 2026-12-08: drag between weeks COMMITTED as 2abe3c5 (not pushed, not deployed). Ashe has not reported a real-mouse test yet.
+- 2026-12-08 BUILT "what can Mike pack?" on the Ship queue (Ashe said "Build it"). COMMITTED 2026-12-08 as 285236c with the Gabi email draft 2 and notes (not pushed, not deployed). Ashe then asked what the proposed Excel sheet is and why; it is explained but NOT approved to build:
+  - src/lib/readiness.ts (+8 tests): each approved order is Ready to pack / Check the shelf / Waiting for payment / Waiting (with reasons) / Vendor ships this. Informs only, never blocks a move. Approved column sorts by that, then by Gabi's planned date or the JobBOSS date.
+  - Connector sends po_due, po_ordered, po_received, po_closed, po_drop_ship per line (new order_lines columns). Table line_here = Mike's "Parts are here" tick (void if the line's part/qty changes). API PUT /api/orders/[so]/parts-here (admin/scheduler/supervisor). Order page shows the badge, a note per Buy line, and history.
+  - ASSUMED: 50% paid never shows "Ready" (M2 in NOTES-FOR-GABI.md). Make lines need Milos's/Dane's tick.
+  - Tests: 44 app + 8 connector pass, tsc clean, API + browser checked as admin. Not checked: next build, phone size, Mike's own login, the payment card on screen (unit test only).
+  - All 157 unshipped orders with no ticks: 130 waiting, 17 vendor, 10 check the shelf.
+  - The 7 LOCAL sample approvals (19863, 22182, 22093, 21579, 21973, 20205, 19972) were undone on 2026-12-08 when Ashe said "revert"; the code was kept. Ask before approving samples again: they are logged under Ashe's name. Local DB migrated; board on 3002 and connector window restarted.
+
+**WHERE WE STOPPED (2026-12-08, Ashe closed the session):**
+- All work committed locally, latest 285236c. Not pushed, not deployed.
+- Ashe was shown EMAIL-DRAFT-GABI-2.html (18 questions, 1-4 matter most). As far as known it is NOT sent yet. Refresh the "57 orders" count in question 18 if it goes out later than Dec 8.
+- Excel sheet button: advised waiting for Gabi's answer to question 16; not approved to build.
+- To start again: board `npm run dev -- -p 3002` (it ran as a background task of the closed session), then start the connector with BOARD_URL overridden to 3002 (see PORT GOTCHA above). At close, the connector's last known processes (28472, 22456) were no longer running; cause not checked. Check none is running before starting one.
+- Waiting on Ashe: send the email; sending mailbox for summary/reminder emails; check the JBExt user password table and our login's access to it; permanent port for the board (offered, no answer).
+- Not tested yet: next build with Mike's cards, phone size, Mike's own login, real-mouse drag on Shipping.
 
 **Open to-dos:**
 - Build the approved items from Gabi's feedback.

@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 05fc8812-7b60-4c9b-8ad1-384745aff4d3
-  modified: 2026-12-04T21:50:10.057Z
+  modified: 2026-12-08T22:42:19.662Z
 ---
 
 AVW Email Investigation (rebuilt from project files 2026-12-03; no memory was saved during the 3 Dec session).
@@ -154,6 +154,8 @@ AVW Email Investigation (rebuilt from project files 2026-12-03; no memory was sa
   - Open: confirm the first SYSTEM run (daily check-in email should arrive).
   - Zac's Valparaiso IN / AT&T sign-in (1 Dec) was confirmed genuine by Zac. Closed.
   - **Renewal due by ~Nov 2028:** the watcher certificate expires **4 Dec 2028**. Re-run 18b to make a new one. Told Ashe.
+
+**Session 2026-12-08:** only a helpdesk question, Goran's Excel merge conflict (open, see [[goran-excel-merge-conflict]]). No investigation work or system changes; the 4 Dec open list below was not reviewed.
 
 **WHERE WE STOPPED (end of session 2026-12-04):**
 - Last output: report\AVW-Security-Hardening-Timeline-2026-12-04.pdf/.html.

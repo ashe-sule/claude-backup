@@ -1,6 +1,6 @@
 ---
 name: todo-next-day-email
-description: "LIVE 2026-12-07 (cbcccd5), email waiting for Microsoft 365 setup - next-workday booking, 5 PM email to Mira with the filled-in log, 3 roles; go-live steps"
+description: "LIVE 2026-12-07 (cbcccd5), email works, goes ONLY to Ashe for now (not Mira) - next-workday booking, 5 PM email to Mira with the filled-in log, 3 roles; go-live steps"
 metadata:
   node_type: memory
   type: project
@@ -20,3 +20,4 @@ Ashe's asks 2026-12-07: daily email to Mira with the NEXT day's pickups/drop-off
 **Decided 12/07:** log = NEXT workday only; sender = drivers@avwequipment.com (replaces the updates@ idea).
 **How to apply:** never add an Excel import back. `vercel schedules` needs the newest CLI (npx vercel@latest). Related: [[same-day-dispatch]], [[real-users-2026-12-01]], [[todo-daily-pickup-report]].
 **12/07 13:54:** Exchange setup done by Ashe and correct: Entra app "AV-WALDO Mail" (client ID 0e28a174-8113-4fa0-9a09-215ec8cc7a36, enterprise app object ID 23ae485b-af88-4fd3-a489-a3b8dde69f80), scope "AV-WALDO drivers mailbox", Test-ServicePrincipalAuthorization = Application Mail.Send, InScope True. App sign-in works; the test email still got 403 right before this = Microsoft's 30 min to 2 h delay. Told Ashe to wait ~45 min without pressing the test button. Next: confirm the test email and the 5 PM send.
+**12/07 18:56 (newest, replaces the open items above):** Email WORKS. First 5 PM email sent 17:00:39 on the first try, 0 jobs booked for 12/08; Ashe confirmed an email arrived. Ashe decided: send ONLY to Ashe for now, not Mira. Live setting next_day_email_to = ashe@avwequipment.com only (Ashe's account saved it 12/07 13:53; checked in the DB), so Mira was not sent the 12/07 email. PINs for braden + torianna set by Ashe. **Open:** Ashe says when to add Mira (Settings > Daily email); first real Next workday booking + a log with real jobs in it; Entra secret expiry date unknown.

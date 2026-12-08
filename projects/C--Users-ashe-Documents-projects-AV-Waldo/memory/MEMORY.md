@@ -1,11 +1,11 @@
-- [Next session: START HERE](next-session.md) — end of 12/06: phone photo test, then clean up demo
+- [Next session: START HERE](next-session.md) — end of 12/07: check 12/08 5 PM email + first real next-day job, then phone photo test, clean up demo
 - [Project status](project-status.md) — AV-WALDO: what's done, tested, next
 - [AV-WALDO decisions](av-waldo-decisions.md) — DB later, Google Maps w/ sim mode, web-first scope
 - [TODO auto-optimize](todo-auto-optimize.md) — approved build for 2026-11-12: auto stop ordering, approve card when driving, urgent=tie-breaker
 - [Waiting on user](waiting-on-user.md) — open items/keys/decisions needed from Ashe
 - [Driver view = simple](driver-view-simple.md) — drivers not tech-savvy; keep driver screen minimal, push work to system/dispatch
 - [Same-day dispatch](same-day-dispatch.md) — no queue: submit → auto-added to Kenny's route today (late → next workday), auto-publish
-- [Next-day log + email + 3 roles](todo-next-day-email.md) — LIVE 12/07; mail values in + redeployed; open: test email, first 5 PM send, PINs for Braden/Torianna
+- [Next-day log + email + 3 roles](todo-next-day-email.md) — LIVE 12/07; 5 PM email works, ONLY to Ashe for now (not Mira); open: first real next-day job, when to add Mira
 - [TODO daily pickup report](todo-daily-pickup-report.md) — PARKED: 5 PM pickups-only email; email method + recipients TBD
 - [Demo feedback 11/19](demo-feedback-2026-11-19.md) — boss's 8 asks (partial pickup, future deliveries, lunch punch, speeding, Buddy Bear, Dane/Milutin view); BUILT c2d0044 + road speed limits 8dff313 — LIVE 2026-11-20; test data cleaned, 3 bugs fixed (0017)
 - [Real users 12/01](real-users-2026-12-01.md) — 6 real staff, first-name logins, demo truck retired, email mailbox "AVW updates"

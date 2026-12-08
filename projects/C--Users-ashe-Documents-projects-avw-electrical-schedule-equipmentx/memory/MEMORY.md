@@ -1,4 +1,4 @@
-- [Project status](project-status.md) — status 2026-12-06: water + bug fixes live (7dfd55d); deploy = push to equipmentx main (never vercel deploy); waiting on Heri (water double count, amps charts), sign-in before rollout; read on "where did we stop?"
+- [Project status](project-status.md) — status 2026-12-08: engineer replied (600 V = 575 V, Canada 1-ph varies by device, South Morang sent for 400 V); live = ac9dcd0 (24 V/Canada voltage, water valve and rocker brush double-count fixes); deploy = push to equipmentx main (never vercel deploy); reply sent, waiting on missing HP amps; C.B. removal is final, sign-in before rollout; read on "where did we stop?"
 - [Save chats as we go](save-chats-as-we-go.md) — Ashe wants all chats remembered; update memory during every session
 - [Water calculations sheet](water-calculations-sheet.md) — how the tunnel water-load .xls works + its quirks (spacing not applied, ×10 hrs/day)
 - [Engineering rule sources](engineering-rule-sources.md) — engineer email Q&A drives rules; sample quote paths; Master xlsx must be edited via Excel

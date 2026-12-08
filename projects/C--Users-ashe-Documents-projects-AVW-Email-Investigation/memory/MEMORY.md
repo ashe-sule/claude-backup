@@ -1,3 +1,4 @@
 - [Project status](project-status.md) — AVW email/security investigation: done, open P1s, decisions, key dates, open questions
 - [Change log & undo](change-log-and-undo.md) — every change since 3 Dec 2026 + rollback folder; full log in PROJECT-LOG.md
+- [Goran Excel merge conflict](goran-excel-merge-conflict.md) — open helpdesk issue 8 Dec 2026; ask if the work was recovered
 - [Workflow preferences](workflow-preferences.md) — save every 30 min, approval first, Windows PowerShell 5.1, EXO/Graph separate
