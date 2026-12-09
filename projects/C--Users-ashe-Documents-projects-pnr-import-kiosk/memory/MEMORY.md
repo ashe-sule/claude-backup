@@ -1,4 +1,4 @@
-- [Project status](project-status.md) — READ FIRST: what is live, tested, and next (2026-11-20: audit done read-only; Ashe to pick from first 5)
+- [Project status](project-status.md) — READ FIRST: what is live, tested, and next (2026-12-09: full export of Accounting Approved stage tickets to Excel)
 - [HubSpot audit](hubspot-audit.md) — Part 1 read-only audit 2026-11-20 (Excel, 16 tabs): findings, gaps, first-5 awaiting OK
 - [Prod access key](prod-access-key.md) — prod key is in .env.prod-readonly (can write!); check before saying "no access"
 - [JB/QB export](jb-qb-export-email.md) — kiosk download button live; email dropped 2026-11-10

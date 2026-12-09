@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 5d4530b9-4d5c-4258-8507-536e16f84d34
-  modified: 2026-12-02T14:08:26.588Z
+  modified: 2026-12-09T14:56:02.976Z
 ---
 
 Ashe gave the real users on 2026-12-01. Logins should be the **first name** (username, not email):
@@ -23,4 +23,5 @@ DONE 2026-12-02: all 6 accounts LIVE with username + 4-digit PIN (Ashe chose "Sa
 - How PINs work: server turns PIN into a long password with HMAC(PIN_PEPPER, email:pin) (apps/web/src/lib/pin.ts); 5 wrong tries = 15-min lock (migration 0019). Admin resets a PIN on Users page ("Sign-in PIN" column).
 - PIN_PEPPER is in apps/web/.env.local only. MUST copy the SAME value to Vercel env, or every PIN stops working.
 - Gotcha: GoTrue admin createUser ignores app_metadata in the profile trigger (came in as employee/inactive); fixed by PATCHing profiles role+is_active afterwards.
+- 2026-12-09: Ashe asked → added **Lauren** (lauren@avwequipment.com, username lauren) and **Gabi** (gabi@avwequipment.com, username gabi) as ACTIVE ADMINS on LIVE, with random non-weak PINs appended to C:\Users\ashe\Documents\AV-Waldo-PINs.txt. Sign-in verified against Supabase. Full names set same day: Lauren McGing, Gabriela Vidakovich (username stays gabi). All 11 active users now have full names. Method: scratchpad add-admins.mjs (auth admin createUser + PATCH profiles via service key). Live admins now: ashe, michael, lauren, gabi. Managers: dane, milutin, torianna, braden.
 Related: [[waiting-on-user]], [[project-status]]

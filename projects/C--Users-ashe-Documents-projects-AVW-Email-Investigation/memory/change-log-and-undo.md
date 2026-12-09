@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: reference
   originSessionId: 05fc8812-7b60-4c9b-8ad1-384745aff4d3
-  modified: 2026-12-04T21:50:10.017Z
+  modified: 2026-12-09T21:01:31.754Z
 ---
 
 Full chronological log of every change, decision and open item: `C:\Users\ashe\Documents\projects\AVW Email Investigation\PROJECT-LOG.md`. Read it first when Ashe asks to undo something or asks "where did we stop?". Keep it updated after every change.
@@ -13,6 +13,19 @@ Full chronological log of every change, decision and open item: `C:\Users\ashe\D
 **Undo rule:** each change has `evidence\<change-folder>\rollback.ps1`. Run only the needed lines in Windows PowerShell 5.1. Exchange lines need Connect-ExchangeOnline; Graph lines need Connect-MgGraph; AD lines use ADSI. Never run EXO and Graph in the same process ([[workflow-preferences]]).
 
 **Change folders, newest first:**
+- change-caremove-20261209-133755: Parts@ removed from the AD-only block CA (now 15 users, report-only). Verified. Undo with rollback.ps1.
+- change-r05kb4-20261209-1446 (9 Dec 14:46): R-05 transport rule got the 3 KnowBe4 IPs as exceptions (14 -> 17), still Audit mode. Undo with rollback.ps1.
+- change-fwdnina-20261209-145848 (9 Dec 14:58): Nina@ removed from "Allow Forwarding" rule (now Parts, ashe, techsupport). Verified. Undo with rollback.ps1.
+- change-guests-20261209-1330: deleted 7 guests (NIU student + 6 never-accepted), verified gone. Student rollback in the folder; the 6 must be restored via Entra Deleted users (their evidence was overwritten).
+- change-cablock-20261209-1320: CA e9a784b7 is now "AD-only accounts" with 16 users, report-only. Verified. Undo with rollback.ps1 (back to Admin only).
+- change-delete-20261209-1227: deleted the MeetingsWithAroon Bookings mailbox (cloud-only). Restore from Deleted users by ~8 Jan 2027; Bookings data may be lost.
+- change-audit-20261209-1224: mailbox auditing ON for 5 rooms + the Discovery mailbox. Verified. Undo with rollback.ps1.
+- change-spambcc-20261209-1218: Default outbound spam policy BCC is ON, copies to security-alerts@ only. Diff verified (only 2 fields changed). Undo with rollback.ps1.
+- change-psmuser-20261209-1204: psmuser removed from Domain Admins and added to ADSyncAdmins on V-WIN-2022 (already a local admin there). Verified live. Undo with rollback.ps1 (AD line first).
+- change-admincloud-20261209-1127-CA: new CA policy "AVW - Block cloud sign-in - Admin (AD-only account)", id e9a784b7-a6a4-486b-b3eb-512704c7b09a.
+  - Targets only Admin@ (c6dbf708), all apps, Block, REPORT-ONLY.
+  - Undo with rollback.ps1 (Graph DELETE).
+  - The 1115-Mailbox-whatif folder is a dry run only: Admin@'s entry on Mira is DENY, so nothing was removed.
 - change-timezone-20261204-1549: V-WIN-2022 time zone Pacific to Central. To undo, rollback.ps1 sets 'Pacific Standard Time' (needs a domain admin credential).
 - change-signinwatch-20261204-1419: AVW Sign-in Watch.
   - Contents: cert on V-WIN-2022; app e2c8ce8f-e2ba-43f5-96a1-1b505bae2599 with read-only Graph; EXO RBAC scoped to security-alerts@; task \AVW\AVW Sign-in Watch.

@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 4aa2ee76-f161-4109-8ed9-2c7bd311dd2d
-  modified: 2026-12-08T15:15:30.142Z
+  modified: 2026-12-09T22:17:52.327Z
 ---
 
 Requested 2026-12-08 (Ashe). Status: plan proposed in chat, NOT approved to build yet.
@@ -46,5 +46,7 @@ Known limits:
 **How to apply:** get Ashe's OK before building; Test copy before LIVE; always show a preview and ask for dates before a push. Related: [[cep-requirements]], [[project-status]].
 
 **2026-12-08 PM, FIRST REQUESTED CHANGE DONE (test file, not LIVE):** a requester (he; name not given) emailed Ashe to change ONLY row 7, GFOS7-5HP460V: COGS 5070 → 5000, income 4112 → 4012 (this confirms the target accounts for that part; discount category was not requested). Done and read back in `Downloads\Latest QB-Test\Test- avw equipment co, inc.qbw`; QB_WRITE_COMPANY_FILE now points there with Ashe's OK. Do NOT undo it: he is comparing with his export. Ashe said to ignore dates for now and state that in the email. Email drafted in Downloads, Ashe sends it. Next: his reply (past dates? the other 9 parts?). Supersedes "Excel is just for testing" for row 7 only.
+
+**2026-12-09, NEW REQUEST (Aleks Gligorevic, Staff Accountant, email "Remove COGS Account Checkmark"):** ONLY row 101 of `Downloads\Item List Clean-Up Change to Manufactured Part.xlsx` (251 rows; 4 rows say "Remove COGS Account", 246 say "None"; all → income 4111 Parts - Manufactured, discount PARTS - M). Part BL1DC-2678 (two-account, cost 0, COGS 5079, income 4011, price 1619, discount EQUIP - M). Wanted: untick "used in assemblies or purchased for a specific customer:job" (= two-account → one-account, drops expense account/cost/vendor), single account = 4100:4110:4111 Parts - Manufactured, Item Discount Category → PARTS - M. Model look: R-BL1DC-2678. The app can't untick the box yet (shape change not built; SDK support unproven). Ashe OK'd all 3 on the Downloads Test copy. RESULT: untick via SDK is IMPOSSIBLE: SalesOrPurchaseMod on a two-account part → QB 3170 "Cannot use SalesOrPurchaseMod aggregate when the item is reimbursable" (batch 7a8ea9a4, nothing changed; trial code reverted, note left in rules.ts header). Then batch 4f545176-ead9-4a5d-922c-83eaae3468bb set income 4111 + PARTS - M, VERIFIED by read-back (still two-account, COGS 5079). Not undone. Alternatives discussed 2026-12-09: IIF import / Add-Edit Multiple List Entries → Ashe said "too risky", don't propose again; Power Automate Desktop click-automation only if lists get big. Untick stays BY HAND. Open: Ashe unticks the box BY HAND in QB (Test copy), then I re-read to confirm the account stays 4111; then email Aleks.
 
 **2026-12-08 PM, same part:** Ashe also asked for Item Discount Category PARTS - B → EQUIP - B on GFOS7-5HP460V (same Downloads test file). Done and verified; accounts unchanged. The requester had not asked for this one, and the email draft says so. Ashe has not confirmed sending the email.
