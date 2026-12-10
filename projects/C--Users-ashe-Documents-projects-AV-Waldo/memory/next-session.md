@@ -5,10 +5,14 @@ metadata:
   node_type: memory
   type: project
   originSessionId: f18ad3e5-91f6-42fc-984f-8ab4aba87039
-  modified: 2026-12-07T13:30:13.303Z
+  modified: 2026-12-10T22:56:52.644Z
 ---
 
-**State, end of 2026-12-07 (newest):** master cbcccd5 is live, committed and pushed, working tree clean. Migrations through 0024 are live; 128 tests pass. The 5 PM email works and goes ONLY to Ashe for now, not Mira (Ashe's decision). FIRST next step: check the Tue 12/08 5 PM email (jobs for Wed 12/09) and whether Braden or Torianna booked a real Next workday job; Ashe then decides when to add Mira. Details: [[todo-next-day-email]].
+**Session 2026-12-10 (newest, no code changes):** Made the staff training guide (HTML + PDF) + an email draft for Lauren, who was already an admin. Final guide = 8 sections: Trainer's plan is last, sign-off sheet removed at Ashe's request. Git untouched (still cbcccd5, live). Open: Ashe sends the email (not confirmed sent) with the PDF, gives Lauren the PIN in person, then deletes the PINs file; clean up any training practice jobs when Ashe gives the tracking numbers. See [[training-guide]]. Settings showed the 12/09 5 PM email went out (0 jobs).
+
+**Session 2026-12-09 (no code changes, no code changes; git still cbcccd5, clean):** Ashe asked whether admins can see drivers' live locations. Answer: yes, on the Live map (/map, admin + manager, realtime, only while a driver is on shift). Added **Lauren McGing** (lauren) and **Gabriela Vidakovich** (gabi) as live ADMINS with PINs; PINs were appended to C:\Users\ashe\Documents\AV-Waldo-PINs.txt and sign-in was verified. Details: [[real-users-2026-12-01]]. Open: Ashe hands out the PINs and then deletes that file. Offered (not answered): change gabi's username to gabriela. Ashe still has NOT reported on the 12/08 5 PM email; the next steps below are unchanged.
+
+**State, end of 2026-12-07:** master cbcccd5 is live, committed and pushed, working tree clean. Migrations through 0024 are live; 128 tests pass. The 5 PM email works and goes ONLY to Ashe for now, not Mira (Ashe's decision). FIRST next step: check the Tue 12/08 5 PM email (jobs for Wed 12/09) and whether Braden or Torianna booked a real Next workday job; Ashe then decides when to add Mira. Details: [[todo-next-day-email]].
 
 **Older state, end of 2026-12-06:** everything is committed and pushed; master f13e681 was live on Vercel (now ff242b3, see speed below). Migrations through 0023 are live. 120 tests pass. Details: [[driver-offline-sync]], [[driver-history]], [[trips-wiped-2026-12-06]].
 

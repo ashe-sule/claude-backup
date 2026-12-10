@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 7392fc6c-39ef-4325-b7f8-5cddf3231124
-  modified: 2026-12-08T22:41:43.442Z
+  modified: 2026-12-10T17:01:35.949Z
 ---
 
 Next.js production board replacing Trello for Gabi (production scheduler). Reads JobBOSS through an on-prem `connector/`; planned hosting on Vercel.
@@ -84,6 +84,21 @@ Next.js production board replacing Trello for Gabi (production scheduler). Reads
 - To start again: board `npm run dev -- -p 3002` (it ran as a background task of the closed session), then start the connector with BOARD_URL overridden to 3002 (see PORT GOTCHA above). At close, the connector's last known processes (28472, 22456) were no longer running; cause not checked. Check none is running before starting one.
 - Waiting on Ashe: send the email; sending mailbox for summary/reminder emails; check the JBExt user password table and our login's access to it; permanent port for the board (offered, no answer).
 - Not tested yet: next build with Mike's cards, phone size, Mike's own login, real-mouse drag on Shipping.
+
+**2026-12-10 DEPLOYED to Vercel (Ashe said "put it on vercel" + "start"):**
+- Ashe picked team **team-ashe (Pro)** (Hobby is non-commercial). Project `avw-production-board`, linked locally (.vercel/).
+- Neon DB `avw-production-board-db` via Marketplace, connected to Production + Preview only (NOT development: local stays on pglite; `--no-env-pull` used so .env.local wasn't overwritten).
+- Vercel env: SESSION_SECRET, CONNECTOR_TOKEN (new random, sensitive), APP_TIMEZONE, for prod + preview. Cloud connector token saved in connector-cloud-login.txt (git-ignored).
+- Neon migrated; cloud accounts created with NEW passwords/codes: ashe (admin), mike (supervisor, code), milos + dane (viewer, production manager, code). Files cloud-*-login.txt (git-ignored). Gabi not created yet (do it from the Users page).
+- First deploy of a new project went straight to PRODUCTION (not preview as planned): https://avw-production-board.vercel.app is public (login required). Smoke tests OK: admin login 200, /api/users without login 401, /api/ingest without token 401.
+- .vercelignore fixed (it overrides .gitignore, so it now excludes .env*, *-login*.txt, notes, email drafts); committed 0c0f745. No git remote/GitHub yet; deployed from this PC by CLI.
+- 2026-12-10 later: connector SWITCHED to Vercel (connector/.env.local: BOARD_URL=https://avw-production-board.vercel.app + cloud token; old local config kept in connector/.env.local.bak-local, git-ignored). One --once sync OK: 198 orders, 40 drawings uploaded. A catch-up upload loop was STOPPED by Ashe ("stop") partway; remaining drawings upload 40 per sync when the connector runs. - 2026-12-10 09:03 CST: connector STARTED in its own PowerShell window (title "AVW Board connector -> Vercel (keep open)", PID 22312, `npm start`), syncing to Vercel every 5 min. Verified in Neon sync_runs (15:03Z, 198 orders); 966 files in cloud DB. Stops if the window closes, PC reboots or Ashe logs off: a Windows service is the next step (needs admin).
+- 2026-12-10 09:09 CST: Ashe ran install-service.ps1 as admin: task "AVW Board Connector" RUNNING (window copy PID 22312 stopped). First sync OK incl. T: pictures (3733 parts), 40 files uploaded. Scripts committed. Check logs at connector/logs/connector.log. NEXT: 20-item pre-launch checklist, then give Gabi/Mike the link.
+- 2026-12-10 meeting with Gabi (printed sheet MEETING-GABI-2026-12-10.html, 16 questions; answers not yet received). Ashe asked why SO 18521 (EDJ01, Open, 16 lines, promised 2026-12-30) isn't on the board: it has ZERO rows in vw_SOLnRelPOActionStatus = not released to production, so correctly excluded. Drafted an email to Gabi asking if it should be released + offering a "Not released" tab (NOT approved to build).
+- 2026-12-10 Lauren McGing (Director of Business Process) sent the SO 18521 email; Gabi replied: payment status is set by ACCOUNTING in AVW Forward via the "released for production" / "released for shipment" boxes. Her grid: GREEN = paid in full, or net terms and order < $10k (= IsSORelShip ticked); WHITE = only 50% deposit (RelProd only). Same as the old Smartsheet. Her screenshot shows 18521: IsSOOpen yes, IsSORelProd NO, IsSORelShip NO = no deposit/not released yet, confirming our finding. Those flags ARE in the JobBOSS DB (vw_SOLnRelPOActionStatus) and the board already reads them (rel_ship → paid in full / green). So our "50% never Ready" assumption (M2) matches her rule. The "Not released" tab is still not approved.
+- 2026-12-10: wrote EMAIL-DRAFT-GABI-3.html (replaces draft 2, not sent yet): board is live + link, payment Q answered (moved to "Already answered"), new Q7 "Not released yet" tab, Q9 drop bins = paperwork, Q16 Excel columns, Q18 refreshed to 64 shipped-not-closed (Dec 10). 12 active orders at 50%.
+- (history) 2026-12-10: WROTE connector/run-service.ps1 (maps T:=\\v-server\Temp, O:=\\v-server\Office, loops node with 60 s restart, log connector/logs/connector.log) + connector/install-service.ps1 (admin; Task Scheduler task "AVW Board Connector", at startup +1 min, runs as Ashe's AVW account with password, stops the window copy). Claude's shell is NOT admin, so Ashe must run the installer in an admin PowerShell 7. PC MZ04CW8M (desktop, domain AVW). Risk: tied to Ashe's password; a dedicated service account is better later.
+- (old) NOT done yet: connector still points at local; no orders in the cloud DB. Next: point connector at the Vercel URL with the cloud token (keep local board? decide), make connector a Windows service, 2FA on Vercel account, pre-launch checklist, GitHub repo decision.
 
 **Open to-dos:**
 - Build the approved items from Gabi's feedback.

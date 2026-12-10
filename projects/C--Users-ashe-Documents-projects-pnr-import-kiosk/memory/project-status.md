@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 3930e332-a4c8-4d2f-8ed7-a3cdeefae796
-  modified: 2026-12-09T19:51:27.718Z
+  modified: 2026-12-10T16:28:26.842Z
 ---
 
 As of 2026-11-10 (end of session), everything is committed and pushed; working tree clean; last commit 5592149 (brief update).
@@ -61,5 +61,6 @@ NO prod changes made. NEXT: Ashe picks which of the first 5 audit changes to sta
 2026-12-03: RGA/MIR customer emails project DONE + PUBLISHED (17 prod marketing emails now show RGA/MIR # + part in subject and details in body). Kiosk code unchanged. Details in [[rga-reminder-emails]]. Open: tell Angelina; decide on old 2022–2023 RGA emails.
 
 2026-12-09: Ashe asked to export all tickets + contents from prod PNR stage "Accounting Approved - Pending Input into JB/QB". Done READ-ONLY (.env.prod-readonly, portal check): 31 tickets (22 CEP, 9 NPR), 200 filled fields, dropdowns shown as labels. File: C:\Users\ashe\Documents\PNR Accounting Approved Tickets 2026-12-09.xlsx (Summary + Tickets tabs; row 2 = internal names). Script (rerunnable, takes output path arg): scratchpad export-stage.mjs (session-temp; may be cleared). Kiosk code unchanged. Owner fields show IDs (no owners scope on prod key).
+2026-12-10: Ashe set a rule: exports for Aleks or for the Accounting Approved stage use Ashe's 25-column template. Saved as a script + template in memory/aleks-export. A read-only test matched the template exactly. Live count is now 32 tickets (22 CEP, 10 NPR). Details in [[aleks-export-template]]. Kiosk code unchanged.
 
 2026-11-17 (new session): Ashe asked if any PROD automations use RGA Pipeline (tickets, id 668428939) stage "Accepted By AVW" (id 980913723). Found pipeline + stage read-only via .env.prod-readonly, but that key LACKS `automation` scope → /automation/v4/flows = 403. Answer still open: need automation read scope on the prod-readonly app, or a view-only Chrome look at HubSpot Workflows (filter by ticket pipeline stage).

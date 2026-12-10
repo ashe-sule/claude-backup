@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: reference
   originSessionId: 05fc8812-7b60-4c9b-8ad1-384745aff4d3
-  modified: 2026-12-09T21:01:31.754Z
+  modified: 2026-12-10T17:48:35.179Z
 ---
 
 Full chronological log of every change, decision and open item: `C:\Users\ashe\Documents\projects\AVW Email Investigation\PROJECT-LOG.md`. Read it first when Ashe asks to undo something or asks "where did we stop?". Keep it updated after every change.
@@ -15,6 +15,10 @@ Full chronological log of every change, decision and open item: `C:\Users\ashe\D
 **Change folders, newest first:**
 - change-caremove-20261209-133755: Parts@ removed from the AD-only block CA (now 15 users, report-only). Verified. Undo with rollback.ps1.
 - change-r05kb4-20261209-1446 (9 Dec 14:46): R-05 transport rule got the 3 KnowBe4 IPs as exceptions (14 -> 17), still Audit mode. Undo with rollback.ps1.
+- change-phishsim-20261210-114802 (10 Dec 11:48): KnowBe4 Advanced Delivery phish-sim rule added (psm/training.knowbe4.com + KnowBe4 IPs). Verified. Undo with rollback.ps1 (Remove-ExoPhishSimOverrideRule).
+- change-qallow-20261210-110620 (10 Dec 11:06): AVWEquipment-Custom-Quarantine AllowSender -> False (other perms unchanged). Verified. Undo with rollback.ps1.
+- change-spamtag-20261210-105555 (10 Dec 10:55): Default anti-spam Spam tag -> AVWEquipment-Custom-Quarantine (no user self-release). Verified. Undo with rollback.ps1.
+- change-cablock-20261210-0907 (10 Dec 09:07): CA e9a784b7 "Block cloud sign-in - AD-only accounts" switched ON (enforced), 15 users. Verified. Undo with rollback.ps1 (back to report-only).
 - change-fwdnina-20261209-145848 (9 Dec 14:58): Nina@ removed from "Allow Forwarding" rule (now Parts, ashe, techsupport). Verified. Undo with rollback.ps1.
 - change-guests-20261209-1330: deleted 7 guests (NIU student + 6 never-accepted), verified gone. Student rollback in the folder; the 6 must be restored via Entra Deleted users (their evidence was overwritten).
 - change-cablock-20261209-1320: CA e9a784b7 is now "AD-only accounts" with 16 users, report-only. Verified. Undo with rollback.ps1 (back to Admin only).

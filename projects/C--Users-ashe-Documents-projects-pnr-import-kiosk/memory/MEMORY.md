@@ -1,6 +1,7 @@
 - [Project status](project-status.md) — READ FIRST: what is live, tested, and next (2026-12-09: full export of Accounting Approved stage tickets to Excel)
 - [HubSpot audit](hubspot-audit.md) — Part 1 read-only audit 2026-11-20 (Excel, 16 tabs): findings, gaps, first-5 awaiting OK
 - [Prod access key](prod-access-key.md) — prod key is in .env.prod-readonly (can write!); check before saying "no access"
+- [Aleks export template](aleks-export-template.md) — "export for Aleks" / Accounting Approved stage = 25-col template + script, not full dump
 - [JB/QB export](jb-qb-export-email.md) — kiosk download button live; email dropped 2026-11-10
 - [Kiosk users + history](kiosk-users-history.md) — per-user codes, Neon history, weather greeting (2026-11-10)
 - [RGA reminder emails](rga-reminder-emails.md) — customer confused by RGA 28-day email; 17 RGA/MIR emails now show RGA/MIR # + part — PUBLISHED 2026-12-03
