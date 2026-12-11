@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 05fc8812-7b60-4c9b-8ad1-384745aff4d3
-  modified: 2026-12-10T17:48:35.201Z
+  modified: 2026-12-10T23:26:34.288Z
 ---
 
 AVW Email Investigation (rebuilt from project files 2026-12-03; no memory was saved during the 3 Dec session).
@@ -347,6 +347,10 @@ AVW Email Investigation (rebuilt from project files 2026-12-03; no memory was sa
   - exo_mailboxaudit (+3): 5 room + 1 scheduling + 1 discovery mailbox have AuditEnabled=False (names not listed yet).
 - mdo_blockmailforward (5): techsupport@ and Parts@ forward to *.hs-inbox.com (HubSpot inbox, CONFIRMED by Ashe 9 Dec as AVW's HubSpot account, keep) via the "Allow Forwarding" policy (ashe@, Nina@ also in scope).
 - Waiting for Ashe's decisions on: Step 1 OK + BCC address; HubSpot forwarding; Teams lobby; MFA user contact; SPO legacy auth/idle timeout.
+
+**WHERE WE STOPPED (2026-12-10 ~12:00, Ashe said "save and close"):** see PROJECT-LOG §5 "END OF SESSION 10 Dec".
+- Baseline 21 command given but NOT run yet: `.\21-security-baseline-refresh.ps1 -Since '2026-12-09T16:00:00Z'`; compare with baseline-20261209-1028.
+- Then: re-run 40 (KnowBe4 Delivered?), Ashe's Mimecast/quarantine button tests, re-run 37, Secure Score 11 Dec (~87.6%), labels decisions.
 
 **WHERE WE STOPPED (2026-12-09 ~12:10):** see the PROJECT-LOG.md §5 "END OF SESSION 9 Dec" list (11 open items).
 - Immediate next steps:

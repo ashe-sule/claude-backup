@@ -1,5 +1,5 @@
 - [PNR Import Kiosk](pnr-import-kiosk.md) — separate Excel→HubSpot NPR/CEP importer project; no 365 login, access code only
-- [Project status](project-status.md) — what's done, tested, and next for qb-sync
+- [Project status](project-status.md) — what's done, tested, and next for qb-sync; latest 2026-12-10: first LIVE bulk runs done (419 parts verified), lock back on Test, safety-switch code uncommitted
 - [QB discount items](qb-discount-items.md) — ES/PS + reversed % (ES52=25%), 00sbt subtotal, must match customer's discount
 - [CEP requirements](cep-requirements.md) — multi-field CEP edits (desc, cost, price, P&L accounts, active/inactive) regardless of ticket reason
 - [QB unattended setup](qb-unattended-setup.md) — users never need QB; QB PC + QBSync user, single-user once, multi-user daily, stay logged into Windows

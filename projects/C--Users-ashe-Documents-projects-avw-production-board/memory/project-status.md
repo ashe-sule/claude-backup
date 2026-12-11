@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 7392fc6c-39ef-4325-b7f8-5cddf3231124
-  modified: 2026-12-10T17:01:35.949Z
+  modified: 2026-12-10T23:26:17.209Z
 ---
 
 Next.js production board replacing Trello for Gabi (production scheduler). Reads JobBOSS through an on-prem `connector/`; planned hosting on Vercel.
@@ -77,7 +77,15 @@ Next.js production board replacing Trello for Gabi (production scheduler). Reads
   - All 157 unshipped orders with no ticks: 130 waiting, 17 vendor, 10 check the shelf.
   - The 7 LOCAL sample approvals (19863, 22182, 22093, 21579, 21973, 20205, 19972) were undone on 2026-12-08 when Ashe said "revert"; the code was kept. Ask before approving samples again: they are logged under Ashe's name. Local DB migrated; board on 3002 and connector window restarted.
 
-**WHERE WE STOPPED (2026-12-08, Ashe closed the session):**
+**WHERE WE STOPPED (2026-12-10, Ashe said "save and close"):**
+- Live: https://avw-production-board.vercel.app (Vercel team-ashe, Neon DB), connector running as scheduled task "AVW Board Connector" on MZ04CW8M. Ashe has signed in. No git remote. No code from the Dec 10 meeting has been built.
+- PROPOSED, NOT yet approved (requests in [[gabi-meeting-2026-12-10]]): (1) drop "Drawing" header but keep pictures, (2) Rev column -> "Drawings" link to latest-rev PDF from L:\Drawings, (3) bigger sticky Shipping calendar, (4) move files to private Vercel Blob (DB 328 MB of ~500 MB free; drawings add ~211 MB).
+- L drive: whole = 340 GB / 191,534 files (\\v-server\Library); L:\Drawings = 30.6 GB / 9,083 files. Ashe wants people abroad to see the L drive in the app and asked about uploads. I suggested SharePoint; Ashe said "i dont like this idea" without saying which part. Don't push SharePoint again; ask what Ashe prefers.
+- Open questions to Ashe: production card sample + whether AVW Forward saves a PDF; new queue flow (Dane/Milos palletize after approval?); what "Shipped not closed" is for on Mike's board; names of Sales/Parts/Purchasing view-only people (via Nina). Ashe to ask Michael Keefe about payment exports.
+- Ashe said "done" right after I told them to create Gabi's login and send EMAIL-DRAFT-GABI-3; unclear which was done, so ask.
+- Still pending: 20-item pre-launch checklist, 2FA on Vercel, GitHub repo decision.
+
+**Earlier stop (2026-12-08):**
 - All work committed locally, latest 285236c. Not pushed, not deployed.
 - Ashe was shown EMAIL-DRAFT-GABI-2.html (18 questions, 1-4 matter most). As far as known it is NOT sent yet. Refresh the "57 orders" count in question 18 if it goes out later than Dec 8.
 - Excel sheet button: advised waiting for Gabi's answer to question 16; not approved to build.

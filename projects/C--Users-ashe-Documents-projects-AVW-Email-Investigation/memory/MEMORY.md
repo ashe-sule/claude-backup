@@ -1,4 +1,4 @@
-- [Project status](project-status.md) — AVW investigation + Zero Trust/Secure Score programme (latest 9 Dec: score 85.4%, Admin CA report-only, psmuser out of DA); open list in PROJECT-LOG §5
+- [Project status](project-status.md) — AVW investigation + Zero Trust/Secure Score programme (latest 10 Dec: score 85.42%, CA block ON, quarantine locked down, baseline 21 next); open list in PROJECT-LOG §5
 - [Change log & undo](change-log-and-undo.md) — every change since 3 Dec 2026 + rollback folder; full log in PROJECT-LOG.md
 - [Goran Excel merge conflict](goran-excel-merge-conflict.md) — open helpdesk issue 8 Dec 2026; ask if the work was recovered
 - [Verify, don't assume](verify-dont-assume.md) — Ashe's rule: check every claim against evidence/official docs; label anything unverified
